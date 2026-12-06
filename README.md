@@ -4,9 +4,11 @@ An HTTP API that answers questions about warehouse **policies and procedures** f
 
 Built in .NET 8 with `Microsoft.Extensions.AI`, Qdrant and Docker Compose. The chat and embedding providers are swappable by configuration only (any OpenAI-compatible endpoint). **The committed defaults are the Google Gemini setup that was actually measured** (one free Google AI Studio key). Any other OpenAI-compatible endpoint should work by configuration, but none was ever run.
 
-> **Phase 1 is the document RAG path; Phase 2 adds an agent for live-data questions** ("how many units of SKU-1042 are left?") that calls read-only SQL tools and the document search through tool calling. Phase 2 is built and evaluated on a small scale; see [Phase 2](#phase-2-in-progress-steps-1-to-4-done--demo-database-read-only-tools-agent-evaluation). MCP, a UI, authentication and multi-turn chat are not built.
+> **Phase 1 is the document RAG path; Phase 2 adds an agent for live-data questions** ("how many units of SKU-1042 are left?") that calls read-only SQL tools and the document search through tool calling. Phase 2 is built and evaluated on a small scale; see [Phase 2](#phase-2-in-progress-steps-1-to-5-done--demo-database-read-only-tools-agent-evaluation-sql-in-docker). MCP, a UI, authentication and multi-turn chat are not built.
 
 All data is **synthetic**: a fictional company ("Kestrel Bay Logistics") and fifteen invented procedures (seven original ones, eight added later for a harder test; see the v2 section). Nothing here comes from a real system.
+
+**Study guides:** the [`docs/`](docs/) folder explains the project step by step ([study guide](docs/STUDY-GUIDE.md), [whole-project explainer](docs/PROJECT-EXPLAINED.txt), [RAG guide](docs/RAG-STUDY-GUIDE.html)).
 
 ---
 
@@ -858,6 +860,7 @@ src/
   WarehouseAssistant.DbSetup/         creates and checks the invented SQL Server demo database
   WarehouseAssistant.Eval/            evaluation harness (retrieval, answers, and --agent)
 tests/WarehouseAssistant.Tests/       xUnit (unit, real SQL Server, real Qdrant, end-to-end API tests)
+docs/                                 study guides (open index.html, or see the GitHub Pages site)
 data/documents/                       15 synthetic Markdown procedures (01-07 original; 08-15 added for v2)
 data/eval/questions.json              the 30-question retrieval/answer set (plus questions-hard.json)
 data/eval/agent-questions.json        the 37-question Phase 2 agent set
