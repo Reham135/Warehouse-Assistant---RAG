@@ -869,3 +869,7 @@ data/eval/agent-questions-v2.json     38 harder agent questions
 data/eval/FROZEN.txt                  hashes of the v2 files, taken before any run, and every change found afterwards
 docker-compose.yml  docker-compose.sql.yml  docker/Dockerfile  .dockerignore  .env.example  requests.http
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
