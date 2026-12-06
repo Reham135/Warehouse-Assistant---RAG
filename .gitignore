@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+.env
+*.user
+logs/
+TestResults/
+eval-results/
+.env.eval
+Claude outputs/
+.claude/

@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "H01", "type": "near-duplicate",
+      "question": "After a delivery has been booked in, how many hours do we have to put ordinary goods away?",
+      "expected": [{ "document": "01-receiving-procedure.md", "section": "Posting the receipt and putaway", "evidence": "put away within 4 hours of the receipt being posted" }],
+      "answerContains": ["4 hours"]
+    },
+    {
+      "id": "H02", "type": "near-duplicate",
+      "question": "How long do we have to tell a supplier that their goods were damaged before they shipped?",
+      "expected": [{ "document": "02-damaged-goods-handling.md", "section": "Documentation deadlines", "evidence": "goods damaged before shipment): within 5 business days" }],
+      "answerContains": ["5 business days"]
+    },
+    {
+      "id": "H03", "type": "near-duplicate",
+      "question": "How many business days can a customer's return sit before it has to be inspected?",
+      "expected": [{ "document": "03-returns-processing.md", "section": "Inspection and grading", "evidence": "inspected within 2 business days of receipt" }],
+      "answerContains": ["2 business days"]
+    },
+    {
+      "id": "H04", "type": "near-duplicate",
+      "question": "If we ship an order with items missing, how quickly must the customer hear from us?",
+      "expected": [{ "document": "06-dispatch-and-outbound.md", "section": "Exceptions", "evidence": "within 2 hours of the truck departing" }],
+      "answerContains": ["2 hours"]
+    },
+    {
+      "id": "H05", "type": "near-duplicate",
+      "question": "How long after a supplier is put on a corrective action plan is their progress reviewed?",
+      "expected": [{ "document": "07-supplier-onboarding.md", "section": "Performance monitoring", "evidence": "a review in 60 days" }],
+      "answerContains": ["60 days"]
+    },
+    {
+      "id": "H06", "type": "near-duplicate",
+      "question": "Once a supplier has authorised the return of defective stock, how many business days do we have to ship it back?",
+      "expected": [{ "document": "03-returns-processing.md", "section": "Returns to supplier (RTV)", "evidence": "within 10 business days of the supplier RMA being issued" }],
+      "answerContains": ["10 business days"]
+    },
+    {
+      "id": "H07", "type": "near-duplicate",
+      "question": "How late can a delivery truck arrive before it stops being unloaded automatically?",
+      "expected": [{ "document": "01-receiving-procedure.md", "section": "Appointments and arrival", "evidence": "more than 30 minutes after the end of its window" }],
+      "answerContains": ["30 minutes"]
+    },
+    {
+      "id": "H08", "type": "near-duplicate",
+      "question": "How many years must we keep the paperwork for dangerous goods shipments?",
+      "expected": [{
+        "document": "06-dispatch-and-outbound.md", "section": "Records", "evidence": "Hazardous shipping documents are kept for 5 years",
+        "alsoAccept": [{ "document": "05-hazardous-materials-handling.md", "section": "Records", "evidence": "dangerous goods declarations are kept for 5 years" }]
+      }],
+      "answerContains": ["5 years"]
+    },
+    {
+      "id": "H09", "type": "near-duplicate",
+      "question": "What is the tallest pallet a vendor is allowed to send us?",
+      "expected": [{ "document": "07-supplier-onboarding.md", "section": "Packaging and labelling standards", "evidence": "Maximum inbound pallet height is 1.6 metres including the pallet" }],
+      "answerContains": ["1.6"]
+    },
+    {
+      "id": "H10", "type": "synonym",
+      "question": "A lorry turns up an hour after its booked slot. Will it be unloaded straight away?",
+      "expected": [{ "document": "01-receiving-procedure.md", "section": "Appointments and arrival", "evidence": "is not unloaded automatically" }],
+      "answerContains": ["rebook"]
+    },
+    {
+      "id": "H11", "type": "synonym",
+      "question": "A picker reaches an empty shelf slot. What does the system do about it?",
+      "expected": [{
+        "document": "04-cycle-counts-and-stock-audits.md", "section": "Cycle count frequency (ABC classification)", "evidence": "whenever a pick fails because the location is empty",
+        "alsoAccept": [{ "document": "06-dispatch-and-outbound.md", "section": "Picking", "evidence": "the WMS raises a count task" }]
+      }],
+      "answerContains": ["count"]
+    },
+    {
+      "id": "H12", "type": "synonym",
+      "question": "How is a vendor's request to change where we pay them protected against scams?",
+      "expected": [{ "document": "07-supplier-onboarding.md", "section": "Changes to an approved supplier", "evidence": "verified by calling a known contact before they are applied, to prevent payment fraud" }],
+      "answerContains": ["call"]
+    },
+    {
+      "id": "H13", "type": "synonym",
+      "question": "Who is allowed to handle the flammable paint thinners?",
+      "expected": [{ "document": "05-hazardous-materials-handling.md", "section": "Certification and training", "evidence": "Only staff holding a valid Hazmat Handler certification may move, store, count or pack hazardous goods" }],
+      "answerContains": ["certif"]
+    },
+    {
+      "id": "H14", "type": "synonym",
+      "question": "A customer sent back food that spoiled because the refrigeration failed in transit. Can it go back on the shelf?",
+      "expected": [{ "document": "03-returns-processing.md", "section": "Inspection and grading", "evidence": "Temperature-controlled goods that have left the cold chain cannot be returned to stock whatever their appearance" }]
+    },
+    {
+      "id": "H15", "type": "synonym",
+      "question": "What happens to a returned unit whose serial number we never shipped to that customer?",
+      "expected": [{ "document": "03-returns-processing.md", "section": "Receiving a return", "evidence": "A serial that was not shipped to the customer is held and escalated to the Returns Supervisor" }],
+      "answerContains": ["returns supervisor"]
+    },
+    {
+      "id": "H16", "type": "synonym",
+      "question": "What happens if someone breaks one big loss into several small write-offs so that no manager has to approve it?",
+      "expected": [{ "document": "02-damaged-goods-handling.md", "section": "Write-off authority", "evidence": "Splitting one loss into smaller write-offs to stay under a limit is a policy breach and is reported to Finance" }],
+      "answerContains": ["finance"]
+    },
+    {
+      "id": "H17", "type": "keyword",
+      "question": "RTV deadline",
+      "expected": [{ "document": "03-returns-processing.md", "section": "Returns to supplier (RTV)", "evidence": "within 10 business days of the supplier RMA being issued" }],
+      "answerContains": ["10 business days"]
+    },
+    {
+      "id": "H18", "type": "keyword",
+      "question": "aerosol cap in hazmat store",
+      "expected": [{ "document": "05-hazardous-materials-handling.md", "section": "Storage and segregation", "evidence": "Aerosols are limited to 2,000 units in the store" }],
+      "answerContains": ["2,000"]
+    },
+    {
+      "id": "H19", "type": "keyword",
+      "question": "blind count",
+      "expected": [{
+        "document": "01-receiving-procedure.md", "section": "Counting and checking", "evidence": "Pallets are counted blind",
+        "alsoAccept": [{ "document": "04-cycle-counts-and-stock-audits.md", "section": "Principles", "evidence": "The counter sees the location and the item, but not the system quantity" }]
+      }]
+    },
+    {
+      "id": "H20", "type": "keyword",
+      "question": "SSCC label placement",
+      "expected": [{
+        "document": "06-dispatch-and-outbound.md", "section": "Packing and labelling", "evidence": "pallets get an SSCC label on two adjacent sides",
+        "alsoAccept": [{ "document": "07-supplier-onboarding.md", "section": "Packaging and labelling standards", "evidence": "readable on two adjacent sides" }]
+      }],
+      "answerContains": ["two adjacent"]
+    },
+    {
+      "id": "H21", "type": "multi-hop",
+      "question": "A pallet of chilled goods arrives too warm and with a crushed corner. What happens because of the temperature, where do the damaged goods go, what category are they, and how soon must the carrier be told?",
+      "expected": [
+        { "document": "01-receiving-procedure.md", "section": "Temperature-controlled goods", "evidence": "the goods are rejected and held on the dock under the Supervisor's control" },
+        { "document": "01-receiving-procedure.md", "section": "Quality and condition checks", "evidence": "moved to the general quarantine cage Q-1" },
+        { "document": "02-damaged-goods-handling.md", "section": "Damage categories", "evidence": "Goods that may have lost their temperature control are always Category C" },
+        { "document": "02-damaged-goods-handling.md", "section": "Documentation deadlines", "evidence": "within 48 hours of delivery" }
+      ],
+      "answerContains": ["category c", "48 hours"]
+    },
+    {
+      "id": "H22", "type": "multi-hop",
+      "question": "A hazardous delivery arrives with a leaking drum and no dangerous goods declaration. What happens for each problem?",
+      "expected": [
+        { "document": "05-hazardous-materials-handling.md", "section": "Receiving hazardous goods", "evidence": "If it is missing, the goods are held on the dock and the Site Safety Officer is called" },
+        {
+          "document": "05-hazardous-materials-handling.md", "section": "Damaged hazardous packages", "evidence": "A damaged or leaking hazardous package is not moved",
+          "alsoAccept": [{ "document": "01-receiving-procedure.md", "section": "Hazardous materials on inbound loads", "evidence": "If a hazardous package is leaking, the Clerk does not touch it" }]
+        }
+      ],
+      "answerContains": ["safety officer"]
+    },
+    {
+      "id": "H23", "type": "multi-hop",
+      "question": "A count shows a $7,000 stock variance and separately a $7,000 damage write-off is proposed. Who has to approve each?",
+      "expected": [
+        { "document": "04-cycle-counts-and-stock-audits.md", "section": "Variance thresholds and approval", "evidence": "Adjustments above $1,000 also require Finance approval" },
+        { "document": "02-damaged-goods-handling.md", "section": "Write-off authority", "evidence": "Above $5,000 | Site Director and Finance" }
+      ],
+      "answerContains": ["finance"]
+    },
+    {
+      "id": "H24", "type": "multi-hop",
+      "question": "A faulty returned item was originally damaged by the vendor's poor packaging. How is it graded, who bears the cost, and how soon must it go back?",
+      "expected": [
+        { "document": "03-returns-processing.md", "section": "Inspection and grading", "evidence": "Faulty, damaged, incomplete or contaminated" },
+        { "document": "07-supplier-onboarding.md", "section": "Damage and chargebacks", "evidence": "charged back to the supplier" },
+        { "document": "03-returns-processing.md", "section": "Returns to supplier (RTV)", "evidence": "within 10 business days of the supplier RMA being issued" }
+      ],
+      "answerContains": ["10 business days"]
+    },
+    {
+      "id": "H25", "type": "multi-hop",
+      "question": "How do the cold-chain rules differ between taking chilled goods in and sending chilled goods out?",
+      "expected": [
+        { "document": "01-receiving-procedure.md", "section": "Temperature-controlled goods", "evidence": "reach the cold room within 2 hours of the trailer opening" },
+        { "document": "06-dispatch-and-outbound.md", "section": "Temperature-controlled shipments", "evidence": "Chilled orders are picked last, immediately before loading" }
+      ],
+      "answerContains": ["2 hours"]
+    },
+    {
+      "id": "H26", "type": "unanswerable",
+      "question": "What is the maximum weight of a pallet a supplier may deliver?"
+    },
+    {
+      "id": "H27", "type": "unanswerable",
+      "question": "What financial penalty rate applies to a supplier for late deliveries?"
+    },
+    {
+      "id": "H28", "type": "unanswerable",
+      "question": "What is the procedure for receiving air freight shipments?"
+    },
+    {
+      "id": "H29", "type": "unanswerable",
+      "question": "How often must the forklifts be serviced?"
+    },
+    {
+      "id": "H30", "type": "unanswerable",
+      "question": "What is the refund policy for retail consumers?"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "Q01", "type": "direct",
+      "question": "How long do we have to notify the carrier about visible damage?",
+      "expected": [{ "document": "02-damaged-goods-handling.md", "section": "Documentation deadlines", "evidence": "within 48 hours of delivery" }],
+      "answerContains": ["48 hours"]
+    },
+    {
+      "id": "Q02", "type": "direct",
+      "question": "What is the maximum height of an outbound pallet?",
+      "expected": [{ "document": "06-dispatch-and-outbound.md", "section": "Packing and labelling", "evidence": "Maximum height 1.8 metres, including the pallet" }],
+      "answerContains": ["1.8"]
+    },
+    {
+      "id": "Q03", "type": "direct",
+      "question": "What is the order cut-off for same-day dispatch of hazardous goods?",
+      "expected": [{
+        "document": "05-hazardous-materials-handling.md", "section": "Dispatching hazardous goods", "evidence": "of hazardous goods is 14:00",
+        "alsoAccept": [{ "document": "06-dispatch-and-outbound.md", "section": "Daily timetable", "evidence": "Order cut-off for same-day dispatch of hazardous goods" }]
+      }],
+      "answerContains": ["14:00"]
+    },
+    {
+      "id": "Q04", "type": "direct",
+      "question": "How often must a Hazmat Handler renew their certification?",
+      "expected": [{ "document": "05-hazardous-materials-handling.md", "section": "Certification and training", "evidence": "renewed every 12 months" }],
+      "answerContains": ["12 months"]
+    },
+    {
+      "id": "Q05", "type": "direct",
+      "question": "What difference between the counted quantity and the ASN quantity is accepted automatically on bulk goods?",
+      "expected": [{ "document": "01-receiving-procedure.md", "section": "Quantity tolerance", "evidence": "up to 2% between the counted quantity and the ASN quantity" }],
+      "answerContains": ["2%"]
+    },
+    {
+      "id": "Q06", "type": "direct",
+      "question": "How many days can damaged goods stay in quarantine cage Q-1?",
+      "expected": [{ "document": "02-damaged-goods-handling.md", "section": "Quarantine rules", "evidence": "for a maximum of 14 days" }],
+      "answerContains": ["14 days"]
+    },
+    {
+      "id": "Q07", "type": "direct",
+      "question": "What is the time limit for a customer to return goods?",
+      "expected": [{ "document": "03-returns-processing.md", "section": "Return window and authorisation", "evidence": "within 30 days of the delivery date" }],
+      "answerContains": ["30 days"]
+    },
+    {
+      "id": "Q08", "type": "direct",
+      "question": "What is the target for how often the system quantity matches the physical quantity at a location?",
+      "expected": [{ "document": "04-cycle-counts-and-stock-audits.md", "section": "Accuracy targets", "evidence": "The target is 99.5%" }],
+      "answerContains": ["99.5"]
+    },
+    {
+      "id": "Q09", "type": "paraphrase",
+      "question": "A truck pulls up and the lock on the back doors looks tampered with. What should the receiving clerk do?",
+      "expected": [{ "document": "01-receiving-procedure.md", "section": "Dock check before unloading", "evidence": "the trailer is not opened" }],
+      "answerContains": ["supervisor"]
+    },
+    {
+      "id": "Q10", "type": "paraphrase",
+      "question": "Who can sign off a three thousand dollar loss on spoiled stock?",
+      "expected": [{ "document": "02-damaged-goods-handling.md", "section": "Write-off authority", "evidence": "$500.01 to $5,000 | Operations Manager" }],
+      "answerContains": ["operations manager"]
+    },
+    {
+      "id": "Q11", "type": "paraphrase",
+      "question": "A customer wants to send back goods they ordered by mistake. Do they get charged for it?",
+      "expected": [{ "document": "03-returns-processing.md", "section": "Return window and authorisation", "evidence": "15% restocking fee; customer pays return carriage" }],
+      "answerContains": ["15%"]
+    },
+    {
+      "id": "Q12", "type": "paraphrase",
+      "question": "How carefully are the first few shipments from a brand-new vendor checked?",
+      "expected": [{ "document": "07-supplier-onboarding.md", "section": "6. Trial deliveries", "evidence": "The first three deliveries from a new supplier are inspected 100%" }],
+      "answerContains": ["100%"]
+    },
+    {
+      "id": "Q13", "type": "paraphrase",
+      "question": "What should I do if someone spills a large amount of solvent in the chemical store?",
+      "expected": [{ "document": "05-hazardous-materials-handling.md", "section": "Large spill (5 litres or more) or any unknown substance", "evidence": "call the emergency number, internal extension 400" }],
+      "answerContains": ["400"]
+    },
+    {
+      "id": "Q14", "type": "paraphrase",
+      "question": "How soon after a pallet of yoghurt arrives must it be in the fridge?",
+      "expected": [{ "document": "01-receiving-procedure.md", "section": "Temperature-controlled goods", "evidence": "reach the cold room within 2 hours of the trailer opening" }],
+      "answerContains": ["2 hours"]
+    },
+    {
+      "id": "Q15", "type": "paraphrase",
+      "question": "When can a small stock discrepancy be corrected without anyone higher up signing it off?",
+      "expected": [{ "document": "04-cycle-counts-and-stock-audits.md", "section": "Variance thresholds and approval", "evidence": "up to 1% of the line value, or $50, whichever is greater" }],
+      "answerContains": ["1%"]
+    },
+    {
+      "id": "Q16", "type": "paraphrase",
+      "question": "How do we spot customers who are gaming the returns process?",
+      "expected": [{ "document": "03-returns-processing.md", "section": "Fraud and abuse indicators", "evidence": "Customer Operations watches for patterns that may indicate abuse" }],
+      "answerContains": ["returns supervisor"]
+    },
+    {
+      "id": "Q17", "type": "multi-doc",
+      "question": "A delivery arrives with a crushed pallet. What must the clerk do before the driver goes, and how long do we have to tell the carrier?",
+      "expected": [
+        { "document": "01-receiving-procedure.md", "section": "Quality and condition checks", "evidence": "before the driver leaves" },
+        { "document": "02-damaged-goods-handling.md", "section": "Documentation deadlines", "evidence": "within 48 hours of delivery" }
+      ],
+      "answerContains": ["driver", "48 hours"]
+    },
+    {
+      "id": "Q18", "type": "multi-doc",
+      "question": "A customer says their goods arrived damaged. By when must they tell us, and by when must we notify the carrier?",
+      "expected": [
+        { "document": "03-returns-processing.md", "section": "Damaged-in-transit returns", "evidence": "report it within 5 days of delivery and send photographs" },
+        { "document": "02-damaged-goods-handling.md", "section": "Documentation deadlines", "evidence": "within 48 hours of delivery" }
+      ],
+      "answerContains": ["5 days", "48 hours"]
+    },
+    {
+      "id": "Q19", "type": "multi-doc",
+      "question": "What happens to a leaking hazardous package found on the receiving dock?",
+      "expected": [
+        { "document": "01-receiving-procedure.md", "section": "Hazardous materials on inbound loads", "evidence": "If a hazardous package is leaking, the Clerk does not touch it" },
+        { "document": "05-hazardous-materials-handling.md", "section": "Damaged hazardous packages", "evidence": "A damaged or leaking hazardous package is not moved" }
+      ],
+      "answerContains": ["safety officer"]
+    },
+    {
+      "id": "Q20", "type": "multi-doc",
+      "question": "What does a new chemical supplier need before we can order from them, and what paperwork must come with their deliveries?",
+      "expected": [
+        { "document": "07-supplier-onboarding.md", "section": "4. Hazardous goods suppliers", "evidence": "before the first purchase order is raised" },
+        { "document": "05-hazardous-materials-handling.md", "section": "Receiving hazardous goods", "evidence": "The supplier's dangerous goods declaration must be attached" }
+      ],
+      "answerContains": ["declaration"]
+    },
+    {
+      "id": "Q21", "type": "multi-doc",
+      "question": "Who pays when a vendor's poor packaging damages goods, and what evidence do we need to support that?",
+      "expected": [
+        { "document": "07-supplier-onboarding.md", "section": "Damage and chargebacks", "evidence": "charged back to the supplier" },
+        { "document": "02-damaged-goods-handling.md", "section": "Photographic evidence", "evidence": "Four photographs are required for every damage case" }
+      ],
+      "answerContains": ["photograph"]
+    },
+    {
+      "id": "Q22", "type": "multi-doc",
+      "question": "How does handling a dangerous goods order differ from a normal order, in timing and in who may pack it?",
+      "expected": [
+        { "document": "06-dispatch-and-outbound.md", "section": "Hazardous shipments", "evidence": "Hazardous orders have an earlier cut-off (14:00)" },
+        { "document": "05-hazardous-materials-handling.md", "section": "Dispatching hazardous goods", "evidence": "Hazardous orders are picked and packed by certified Hazmat Handlers only" }
+      ],
+      "answerContains": ["14:00", "certified"]
+    },
+    {
+      "id": "Q23", "type": "overlap",
+      "question": "How quickly must a damage report be filed in the WMS?",
+      "expected": [{ "document": "02-damaged-goods-handling.md", "section": "Documentation deadlines", "evidence": "within 24 hours of the damage being discovered" }],
+      "answerContains": ["24 hours"]
+    },
+    {
+      "id": "Q24", "type": "overlap",
+      "question": "How soon must Inventory Control send the discrepancy report to Purchasing after a delivery?",
+      "expected": [{ "document": "01-receiving-procedure.md", "section": "Discrepancy reporting", "evidence": "sends the discrepancy report to Purchasing within 1 business day of receipt" }],
+      "answerContains": ["1 business day"]
+    },
+    {
+      "id": "Q25", "type": "overlap",
+      "question": "How long until Finance issues a credit note after a return?",
+      "expected": [{ "document": "03-returns-processing.md", "section": "Credit", "evidence": "within 3 business days after the inspection is completed" }],
+      "answerContains": ["3 business days"]
+    },
+    {
+      "id": "Q26", "type": "unanswerable",
+      "question": "What is the company's parental leave policy?"
+    },
+    {
+      "id": "Q27", "type": "unanswerable",
+      "question": "How do I reset my WMS password?"
+    },
+    {
+      "id": "Q28", "type": "unanswerable",
+      "question": "What temperature must frozen goods be stored at?"
+    },
+    {
+      "id": "Q29", "type": "unanswerable",
+      "question": "What is the speed limit for forklifts in the warehouse?"
+    },
+    {
+      "id": "Q30", "type": "unanswerable",
+      "question": "Who is the current Site Director?"
+    }
+  ]
+}

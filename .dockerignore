@@ -1,0 +1,13 @@
+# Keep the build context small and free of host build output and secrets.
+**/bin/
+**/obj/
+.git/
+.vs/
+eval-results/
+logs/
+.env
+.env.*
+!.env.example
+!.env.eval.example
+*.md
+requests.http

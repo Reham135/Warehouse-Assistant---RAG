@@ -1,0 +1,50 @@
+# Adds the Phase 2 live-data side to the default stack: a SQL Server container, a one-shot job that creates and seeds the
+# invented demo database, and the connection string that switches the agent on (/agent/ask).
+#
+#   docker compose -f docker-compose.yml -f docker-compose.sql.yml up -d --build
+#
+# Needs two passwords in .env (or the environment). Never commit them. SQL Server rejects weak passwords
+# (at least 8 characters with three of: upper, lower, digit, symbol); the agent password must be at least 12.
+#   MSSQL_SA_PASSWORD   the administrator ('sa') of this throwaway container. Only the seed job uses it.
+#   WMS_AGENT_PASSWORD  the password of the least-privilege login 'wms_agent' that the API connects as.
+#                       It can connect and impersonate the read-only tool user; it cannot read a table itself.
+# The first start downloads/uses the SQL Server image (about 2.3 GB) and needs roughly 2 GB of RAM for Docker.
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env (a strong password, never committed)}
+      MSSQL_PID: Express
+    ports: ["127.0.0.1:14330:1433"]   # reachable from this computer only; the API uses the internal name 'sqlserver'
+    volumes: [sql_data:/var/opt/mssql]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\" -b -o /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  # Creates and seeds the invented database (does nothing if it is already complete) and the least-privilege login.
+  wms-init:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: dbsetup
+    depends_on:
+      sqlserver: { condition: service_healthy }
+    environment:
+      ConnectionStrings__Warehouse: Server=sqlserver;Database=KestrelBayWms;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True
+      WMS_AGENT_PASSWORD: ${WMS_AGENT_PASSWORD:?Set WMS_AGENT_PASSWORD in .env (12+ characters, never committed)}
+    command: ["--create", "--agent-login", "wms_agent"]
+    restart: "no"
+
+  api:
+    depends_on:
+      wms-init: { condition: service_completed_successfully }
+    environment:
+      ConnectionStrings__Warehouse: Server=sqlserver;Database=KestrelBayWms;User Id=wms_agent;Password=${WMS_AGENT_PASSWORD};TrustServerCertificate=True
+
+volumes:
+  sql_data:

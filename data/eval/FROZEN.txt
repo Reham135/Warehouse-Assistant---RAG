@@ -1,0 +1,42 @@
+FROZEN TEST SET (v2)
+Frozen at: 2026-11-05 19:37:28 UTC - BEFORE any retrieval, answer or agent run against the 15-document corpus.
+Author of documents, questions and tools: the same single person/assistant; no outside review. Treat results as indicative.
+Rule: if a question is changed after this point, it is recorded below with the reason, and results are reported with and without the change.
+
+SHA-256 of every file the v2 results depend on:
+b493ec357f4906698e502ec12dbb67d7eccd0a1041da35fe442b622138d101bd  data/documents/01-receiving-procedure.md
+08fd9d7586866d2b9f38132eeffe0e402de9c218948fedc70ca21b3d89476211  data/documents/02-damaged-goods-handling.md
+2d3bb1610b6235cc592ba82beec0910df4b6c41ebbad1084e911c47018d4b8dc  data/documents/03-returns-processing.md
+2c7c70891167d4d80f446fdf92c0d8d40a680133dde63b8e1ec23a1eef59e2ee  data/documents/04-cycle-counts-and-stock-audits.md
+083b5ace57791508d004fedd75e0ac37b3403223d80ccd07fb515afc8fe006a7  data/documents/05-hazardous-materials-handling.md
+dbe423eeec1690873c2a6b636263c957e26ef3def00e4b5f752e94449a946944  data/documents/06-dispatch-and-outbound.md
+1c6f2f1e3c8033059ce4943cd6380ce22854a2dd410fe3854f2c83a7997793e8  data/documents/07-supplier-onboarding.md
+22bd656478cc19e045ddc8a85b3629c28b2e9d0226666de0117f601f3dbc8dfd  data/documents/08-yard-and-dock-scheduling.md
+8b9ab8667dec94a36f94d3e307250f624f1538d33b5d868f758ac266116ec7dd  data/documents/09-cold-chain-handling.md
+223fa1072fc560a2096bc51db0f227603e3d7bcae7e24ae63ef83443cf7f56fb  data/documents/10-order-allocation-and-backorders.md
+cc23c2a8194a329b22def6d63fe57b13159995bf9162126f4bd1da3d49c1214e  data/documents/11-forklift-and-ppe-safety.md
+f62f8fdf80815c90443f8ee13eb62f34d943461928808269fe632a1c6f46780f  data/documents/12-archived-damaged-goods-v1-4.md
+51eaf6f52a717e058caf7c2eb59cd4cbaaaf1a82202b5d06ff70a6c9d70af861  data/documents/13-returns-to-supplier-and-chargebacks.md
+19723a7170e05f17a36c487b27030544458a5fb11e548e14ac1a9ea3f26e10c9  data/documents/14-incident-reporting-and-escalation.md
+2710be1b6c32a973e045c080266593c20868156da40ccc380d9113ded4a9e033  data/documents/15-visitor-and-contractor-access.md
+f83ef651f8bbbf20e75657745a503bf87f4cddbf6dd361a248daa3d4677cfa17  data/eval/questions-v2.json
+2b4c2f9cc539029883c13ebb287fc7eca466c8cedbee3e4db7fbfdd237a74db6  data/eval/agent-questions-v2.json
+
+Changes after freezing:
+  No question or document was edited after the freeze. What changed, and why, in the order it was found:
+
+  1. SCORER BUG (agent evaluation, found after the agent run). An answer that kept a trailing zero ("98.40%") was rejected for the
+     expected fact "98.40", because the number matcher allowed trailing zeros only after an integer. W11 therefore FAILED under the
+     frozen scorer although the answer was correct. The scorer was fixed (with tests) afterwards. The agent v2 result is reported both
+     ways: 35/38 as run, 36/38 with the fixed scorer. The run itself was not repeated.
+  2. AMBIGUOUS QUESTIONS (left unchanged, counted as run):
+       V53 "How long is a forklift licence valid for a visiting contractor?" was meant to be unanswerable, but document 11 says
+           contractors never operate equipment, so the answer given (24 months for employees, contractors do not drive) is defensible.
+       W14 "how many of 1031 do we have" has two defensible answers (88 on hand, or 71 available plus 5 quarantined); the agent gave the
+           second, the check expected the first.
+  3. LITERAL CHECK (left unchanged): V42 expected the word "not"; the answer said "never allowed", which is correct. Counted as a miss
+     by the substring check only.
+  4. OLD QUESTION SETS (questions.json, questions-hard.json): adding documents 08-15 made three of their "unanswerable" questions
+     answerable (Q28 freezer/frozen goods and Q29 speed limit and H29 maintenance). Their retrieval numbers (which use only
+     answerable questions) are unaffected, but their DECLINE numbers on the 15-document corpus must not be compared with the 7-document
+     ones. The old integrity test is now scoped to documents 01-07, and a new test records the change.

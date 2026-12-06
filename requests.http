@@ -1,0 +1,39 @@
+@host = http://localhost:8080
+
+### Liveness / readiness
+GET {{host}}/health/live
+###
+GET {{host}}/health/ready
+
+### Ingest the documents in data/documents (idempotent; safe to repeat)
+POST {{host}}/ingest
+
+### Ask a policy question through the diagnostic /ask endpoint (documents only; removed when Api:ExposeDirectEndpoints=false). Prefer /query below.
+POST {{host}}/ask
+Content-Type: application/json
+
+{ "question": "What is the procedure when a delivery arrives with a broken trailer seal?" }
+
+### A question the corpus cannot answer: expect declined=true
+POST {{host}}/ask
+Content-Type: application/json
+
+{ "question": "What is the company's parental leave policy?" }
+
+### The single entry point (use this for user questions): the agent when live data is configured, otherwise the document pipeline
+POST {{host}}/query
+Content-Type: application/json
+
+{ "question": "How long can damaged goods stay in the quarantine cage?" }
+
+### A live-data question (needs ConnectionStrings__Warehouse; otherwise it is answered from the documents, which cannot know the number)
+POST {{host}}/query
+Content-Type: application/json
+
+{ "question": "How many units of SKU-1042 can we promise to customers right now?" }
+
+### A mixed question (uses both the SQL data and the policies)
+POST {{host}}/query
+Content-Type: application/json
+
+{ "question": "SKU-1042 has units in quarantine. How many, and how long may they stay there?" }
